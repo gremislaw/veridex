@@ -1,0 +1,10 @@
+.env
+*.local
+__debug_bin*
+/bin/
+/tmp/
+/results/raw/
+coverage.out
+.DS_Store
+node_modules/
+web/dist/

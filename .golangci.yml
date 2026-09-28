@@ -1,0 +1,24 @@
+version: "2"
+
+linters:
+  enable:
+    - errorlint
+    - bodyclose
+    - noctx
+    - misspell
+    - unconvert
+    - gocritic
+  settings:
+    gocritic:
+      disabled-checks:
+        - ifElseChain
+        - singleCaseSwitch
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/dekhovalyg/veridex
