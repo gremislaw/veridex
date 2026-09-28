@@ -20,10 +20,17 @@ var (
 	ErrFinalityConflict = errors.New("finality conflict")
 	// ErrConfigMismatch - хранилище заполнено для другой сети или другого фильтра
 	ErrConfigMismatch = errors.New("store config mismatch")
+	// ErrInvalidBlock - блок противоречит сам себе: лог ссылается на другой блок,
+	// индексы логов повторяются
+	ErrInvalidBlock = errors.New("invalid block")
+	// ErrAncestorMismatch - предок, до которого просят откатиться, не совпадает с
+	// сохранённым блоком на этой высоте
+	ErrAncestorMismatch = errors.New("ancestor mismatch")
 )
 
 // ChainStore - хранилище одной цепочки. Каждый метод, меняющий данные, атомарен:
-// после сбоя хранилище остаётся в состоянии до вызова или после него
+// после сбоя хранилище остаётся в состоянии до вызова или после него. До Init
+// остальные методы возвращают ErrNotFound
 type ChainStore interface {
 	// Init при первом вызове фиксирует chain_id и отпечаток фильтра, при
 	// повторных сверяет их и возвращает ErrConfigMismatch
@@ -34,14 +41,20 @@ type ChainStore interface {
 	HeaderAt(ctx context.Context, n uint64) (entity.Header, error)
 	// Headers - сохранённые заголовки [from, to] по возрастанию, только существующие
 	Headers(ctx context.Context, from, to uint64) ([]entity.Header, error)
+	// Block - сохранённый блок на высоте n с логами (по возрастанию LogIndex) и
+	// финальностью; ErrNotFound, если блока нет
+	Block(ctx context.Context, n uint64) (entity.Block, error)
 	// Append дописывает блоки и сдвигает курсор. Пустое хранилище принимает любой
 	// первый блок и запоминает его высоту как якорь; иначе blocks[0] обязан ссылаться
-	// на tip (ErrTipMismatch), а блоки - друг на друга (ErrNotLinked)
+	// на tip (ErrTipMismatch), а блоки - друг на друга (ErrNotLinked). Блоки
+	// сохраняются как unsafe, поле Finality входа игнорируется: финальность
+	// меняет только MarkFinality
 	Append(ctx context.Context, blocks []entity.Block) error
 	// Rollback удаляет блоки выше reorg.Ancestor.Number вместе с логами, пишет
-	// журнал и сдвигает курсор на предка. Если предок ниже якоря, хранилище
-	// очищается целиком, а якорь сбрасывается. Возвращает запись журнала с ID и
-	// числом удалённых логов
+	// журнал и сдвигает курсор на предка. reorg.OldTip обязан совпасть с текущим
+	// tip (ErrTipMismatch), хеш предка - с сохранённым (ErrAncestorMismatch).
+	// Если предок ниже якоря, хранилище очищается целиком, а якорь сбрасывается.
+	// Orphaned, Depth, LogsRemoved и ID заполняет хранилище
 	Rollback(ctx context.Context, reorg entity.Reorg) (entity.Reorg, error)
 	// MarkFinality помечает блоки до ref.Number включительно. Сохранённый хеш на
 	// этой высоте обязан совпасть с ref.Hash (ErrFinalityConflict); пометка
