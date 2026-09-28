@@ -7,9 +7,11 @@ import (
 	"os"
 	"testing"
 
+	"github.com/ethereum/go-ethereum/common"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 
+	"github.com/dekhovalyg/veridex/internal/entity"
 	"github.com/dekhovalyg/veridex/internal/repo"
 	"github.com/dekhovalyg/veridex/internal/repo/postgres"
 	"github.com/dekhovalyg/veridex/internal/repo/storetest"
@@ -48,4 +50,20 @@ func NewTestPool(t *testing.T) *pgxpool.Pool {
 		pg.Close()
 	})
 	return pg.Pool
+}
+
+// chainWithLogs - цепочка, в которой у каждого блока есть хотя бы один лог
+func chainWithLogs(t *testing.T, n int) []entity.Block {
+	t.Helper()
+	var out []entity.Block
+	parent := common.Hash{}
+	for branch := uint64(0); len(out) < n; branch++ {
+		b := storetest.NewBlock(uint64(len(out)+1), parent, branch)
+		if len(b.Logs) == 0 {
+			continue
+		}
+		out = append(out, b)
+		parent = b.Hash
+	}
+	return out
 }
