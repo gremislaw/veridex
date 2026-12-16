@@ -1,5 +1,5 @@
 # для локального запуска
-.PHONY: up down migrate build test test-integration test-race lint fmt run-sim run-indexer tidy
+.PHONY: up down migrate build test test-integration test-race lint fmt run-sim run-indexer run-reorgwatch analyze-reorg tidy
 
 COMPOSE ?= docker compose -f deploy/docker-compose.yml
 SCHEMA  ?= sim
@@ -48,3 +48,9 @@ run-sim:
 # индексатор против эмулятора: postgres + миграции + индексатор
 run-indexer: up migrate
 	$(LOCAL_ENV) PG_SCHEMA=$(SCHEMA) RPC_URLS=http://localhost:8545 go run ./cmd/indexer
+
+run-reorgwatch:
+	$(LOCAL_ENV) PG_SCHEMA=reorgwatch go run ./cmd/reorgwatch
+
+analyze-reorg:
+	$(LOCAL_ENV) PG_SCHEMA=reorgwatch go run ./cmd/reorgwatch analyze

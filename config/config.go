@@ -94,6 +94,28 @@ type Config struct {
 		Topics0   []string
 	}
 
+	// Reorgwatch - наблюдатель реорганизаций (cmd/reorgwatch)
+	Reorgwatch struct {
+		// Providers - элементы "сеть:имя=url"; имя попадает в БД, url - нет
+		Providers    []string
+		PollInterval time.Duration
+		Timeout      time.Duration
+		MaxRetries   int
+		RetryBase    time.Duration
+		// MaxGap - сколько провайдер может молчать, прежде чем интервал
+		// наблюдения закрывается (реорганизации в разрыве не учитываются в N)
+		MaxGap time.Duration
+		// Window - сколько последних блоков канонической цепочки помнит
+		// наблюдатель; реорганизации глубже окна не разрешаются
+		Window int
+		// SeedDepth - сколько предков подтягивается при старте интервала
+		SeedDepth int
+		// Heartbeat - период обновления конца интервала в БД
+		Heartbeat time.Duration
+		// SkipUnchanged - не писать наблюдение, если голова и финализация не изменились
+		SkipUnchanged bool
+	}
+
 	Sim struct {
 		Addr           string
 		ChainID        uint64
@@ -147,6 +169,17 @@ func New() *Config {
 
 	cfg.Filter.Addresses = getenvList("FILTER_ADDRESSES", nil)
 	cfg.Filter.Topics0 = getenvList("FILTER_TOPICS0", nil)
+
+	cfg.Reorgwatch.Providers = getenvList("REORGWATCH_PROVIDERS", nil)
+	cfg.Reorgwatch.PollInterval = getenvDuration("REORGWATCH_POLL_INTERVAL", 2*time.Second)
+	cfg.Reorgwatch.Timeout = getenvDuration("REORGWATCH_TIMEOUT", 10*time.Second)
+	cfg.Reorgwatch.MaxRetries = getenvInt("REORGWATCH_MAX_RETRIES", 3)
+	cfg.Reorgwatch.RetryBase = getenvDuration("REORGWATCH_RETRY_BASE", 300*time.Millisecond)
+	cfg.Reorgwatch.MaxGap = getenvDuration("REORGWATCH_MAX_GAP", 2*time.Minute)
+	cfg.Reorgwatch.Window = getenvInt("REORGWATCH_WINDOW", 256)
+	cfg.Reorgwatch.SeedDepth = getenvInt("REORGWATCH_SEED_DEPTH", 32)
+	cfg.Reorgwatch.Heartbeat = getenvDuration("REORGWATCH_HEARTBEAT", 30*time.Second)
+	cfg.Reorgwatch.SkipUnchanged = getenvBool("REORGWATCH_SKIP_UNCHANGED", false)
 
 	cfg.Sim.Addr = getenv("SIM_ADDR", ":8545")
 	cfg.Sim.ChainID = getenvUint64("SIM_CHAIN_ID", 1337)
@@ -287,7 +320,7 @@ func getenv(key, fallback string) string {
 
 func getenvInt(key string, fallback int) int {
 	if v := os.Getenv(key); v != "" {
-		if i, err := strconv.Atoi(v); err == nil && i > 0 {
+		if i, err := strconv.Atoi(v); err == nil && i >= 0 {
 			return i
 		}
 	}
