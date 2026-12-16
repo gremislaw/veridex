@@ -15,6 +15,8 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/ ./cmd/...
 
 FROM ${RUNTIME_IMAGE} AS runtime
 
+RUN apk add --no-cache ca-certificates
+
 COPY --from=build /out/ /usr/local/bin/
 
 USER nobody

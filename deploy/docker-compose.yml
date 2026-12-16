@@ -3,21 +3,69 @@ name: veridex
 services:
   postgres:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: veridex
-      POSTGRES_PASSWORD: veridex
-      POSTGRES_DB: veridex
+      POSTGRES_USER: ${PG_LOGIN:-veridex}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-veridex}
+      POSTGRES_DB: ${PG_NAME:-veridex}
     # 5442, а не 5432: на машине разработчика 5432/5433 заняты рабочими compose
     ports:
-      - "5442:5432"
+      - "127.0.0.1:5442:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "max_connections=200"]
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=100"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U veridex"]
+      test: ["CMD-SHELL", "pg_isready -U ${PG_LOGIN:-veridex} -d ${PG_NAME:-veridex}"]
       interval: 3s
       timeout: 3s
       retries: 20
+
+  migrate-reorgwatch:
+    profiles: ["reorgwatch"]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    entrypoint: ["/usr/local/bin/migrate", "-set", "reorgwatch"]
+    environment:
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_LOGIN: ${PG_LOGIN:-veridex}
+      PG_PASSWORD: ${PG_PASSWORD:-veridex}
+      PG_NAME: ${PG_NAME:-veridex}
+      PG_SCHEMA: ${REORGWATCH_SCHEMA:-reorgwatch}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  reorgwatch:
+    profiles: ["reorgwatch"]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    entrypoint: ["/usr/local/bin/reorgwatch"]
+    restart: unless-stopped
+    environment:
+      ENV: prod
+      LOG_LEVEL: info
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_LOGIN: ${PG_LOGIN:-veridex}
+      PG_PASSWORD: ${PG_PASSWORD:-veridex}
+      PG_NAME: ${PG_NAME:-veridex}
+      PG_SCHEMA: ${REORGWATCH_SCHEMA:-reorgwatch}
+      REORGWATCH_PROVIDERS: ${REORGWATCH_PROVIDERS}
+      REORGWATCH_POLL_INTERVAL: ${REORGWATCH_POLL_INTERVAL:-3s}
+      REORGWATCH_SKIP_UNCHANGED: ${REORGWATCH_SKIP_UNCHANGED:-true}
+      REORGWATCH_MAX_GAP: ${REORGWATCH_MAX_GAP:-2m}
+      REORGWATCH_WINDOW: ${REORGWATCH_WINDOW:-256}
+      REORGWATCH_SEED_DEPTH: ${REORGWATCH_SEED_DEPTH:-32}
+      REORGWATCH_HEARTBEAT: ${REORGWATCH_HEARTBEAT:-30s}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate-reorgwatch:
+        condition: service_completed_successfully
 
 volumes:
   postgres_data:
