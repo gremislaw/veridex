@@ -1,0 +1,16 @@
+[Unit]
+Description=Veridex Reorgwatch (RQ3 network reorg observer)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=veridex
+Group=veridex
+EnvironmentFile=/etc/veridex/reorgwatch.env
+ExecStart=/usr/local/bin/reorgwatch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
