@@ -11,8 +11,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
-	"github.com/dekhovalyg/veridex/internal/usecase/syncer"
+	"github.com/gremislaw/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/usecase/syncer"
 )
 
 type scriptedStepper struct {

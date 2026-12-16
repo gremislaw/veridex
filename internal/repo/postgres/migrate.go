@@ -9,7 +9,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
 
-	"github.com/dekhovalyg/veridex/migrations"
+	"github.com/gremislaw/veridex/migrations"
 )
 
 // Migrate создаёт схему цепочки и накатывает в неё миграции, возвращает число

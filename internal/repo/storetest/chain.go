@@ -9,7 +9,7 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/entity"
 )
 
 // Chain строит n связанных блоков начиная с высоты start поверх parent.

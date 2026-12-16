@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/dekhovalyg/veridex/internal/repo/postgres"
+	"github.com/gremislaw/veridex/internal/repo/postgres"
 )
 
 func TestWriterLockIsExclusive(t *testing.T) {

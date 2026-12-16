@@ -10,9 +10,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
-	"github.com/dekhovalyg/veridex/internal/repo"
-	"github.com/dekhovalyg/veridex/internal/usecase"
+	"github.com/gremislaw/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/repo"
+	"github.com/gremislaw/veridex/internal/usecase"
 )
 
 // ErrHalted - индексатор остановлен и ждёт оператора: причина сохранена в

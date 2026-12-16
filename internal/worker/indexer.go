@@ -7,8 +7,8 @@ import (
 	"math/rand/v2"
 	"time"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
-	"github.com/dekhovalyg/veridex/internal/usecase/syncer"
+	"github.com/gremislaw/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/usecase/syncer"
 )
 
 // Stepper - один шаг синхронизации (usecase/syncer.Syncer)

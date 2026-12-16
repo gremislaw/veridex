@@ -11,11 +11,11 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
-	"github.com/dekhovalyg/veridex/internal/repo"
-	"github.com/dekhovalyg/veridex/internal/repo/postgres"
-	"github.com/dekhovalyg/veridex/internal/repo/storetest"
-	pgpkg "github.com/dekhovalyg/veridex/pkg/postgres"
+	"github.com/gremislaw/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/repo"
+	"github.com/gremislaw/veridex/internal/repo/postgres"
+	"github.com/gremislaw/veridex/internal/repo/storetest"
+	pgpkg "github.com/gremislaw/veridex/pkg/postgres"
 )
 
 // Интеграционные тесты идут в PostgreSQL из TEST_PG_DSN (make test-integration).

@@ -11,8 +11,8 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
-	"github.com/dekhovalyg/veridex/internal/repo"
+	"github.com/gremislaw/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/repo"
 )
 
 type Store struct {

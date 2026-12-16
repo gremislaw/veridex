@@ -3,7 +3,7 @@ package usecase
 import (
 	"context"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/entity"
 )
 
 // BlockSource - источник канонических блоков сети. Проверки выполняет сама

@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/entity"
 )
 
 var (

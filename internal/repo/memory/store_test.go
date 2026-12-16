@@ -3,9 +3,9 @@ package memory_test
 import (
 	"testing"
 
-	"github.com/dekhovalyg/veridex/internal/repo"
-	"github.com/dekhovalyg/veridex/internal/repo/memory"
-	"github.com/dekhovalyg/veridex/internal/repo/storetest"
+	"github.com/gremislaw/veridex/internal/repo"
+	"github.com/gremislaw/veridex/internal/repo/memory"
+	"github.com/gremislaw/veridex/internal/repo/storetest"
 )
 
 func TestContract(t *testing.T) {

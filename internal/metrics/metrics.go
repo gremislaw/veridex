@@ -11,7 +11,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/entity"
 )
 
 const namespace = "veridex"

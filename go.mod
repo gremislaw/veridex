@@ -1,4 +1,4 @@
-module github.com/dekhovalyg/veridex
+module github.com/gremislaw/veridex
 
 go 1.26.0
 

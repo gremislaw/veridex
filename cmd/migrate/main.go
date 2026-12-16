@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/dekhovalyg/veridex/config"
-	"github.com/dekhovalyg/veridex/internal/app"
+	"github.com/gremislaw/veridex/config"
+	"github.com/gremislaw/veridex/internal/app"
 )
 
 func main() {

@@ -9,7 +9,7 @@ import (
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/trie"
 
-	"github.com/dekhovalyg/veridex/internal/entity"
+	"github.com/gremislaw/veridex/internal/entity"
 )
 
 func fail(number uint64, check string, want, got any) error {

@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/dekhovalyg/veridex/config"
-	"github.com/dekhovalyg/veridex/internal/repo/postgres"
-	"github.com/dekhovalyg/veridex/pkg/logger"
+	"github.com/gremislaw/veridex/config"
+	"github.com/gremislaw/veridex/internal/repo/postgres"
+	"github.com/gremislaw/veridex/pkg/logger"
 )
 
 const migrateTimeout = 2 * time.Minute
