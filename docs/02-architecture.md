@@ -218,16 +218,22 @@ reorgs(id, detected_at, old_tip_number, old_tip_hash, new_tip_number, new_tip_ha
 Один писатель: индексатор держит `pg_advisory_lock(hashtext(schema))` на отдельном соединении.
 Каждый `Append` дополнительно проверяет курсор: `UPDATE sync_state … WHERE tip_hash = $expected`.
 
-## 7. API (эскиз, детали — в спринте API)
+## 7. API
 
-- `GET /v1/status` — цепочки, head/safe/finalized/tip, отставание, уровень верификации, последняя реорганизация.
-- `GET /v1/chains/{chain}/blocks`, `/blocks/{numberOrHash}` — с финальностью и уровнем верификации.
-- `GET /v1/chains/{chain}/logs?address&topic0&from_block&to_block&finality=finalized|safe|latest&cursor&limit` —
-  keyset-пагинация по `(block_number, log_index)`.
-- `GET /v1/chains/{chain}/reorgs` — журнал реорганизаций.
-- `GET /v1/chains/{chain}/blocks/{n}/verification` — повторная проверка блока по запросу.
-- `POST /v1/query/nl`, `POST /v1/query/sql` — NL→SQL и SQL через guard.
-- Каждый ответ содержит `as_of: {tip, safe, finalized}`: клиент знает, какие данные ещё могут измениться.
+Один процесс `cmd/api` обслуживает одну схему цепочки (`PG_SCHEMA`); несколько сетей — несколько экземпляров.
+
+Реализовано:
+
+- `GET /v1/status` — chain_id, `as_of`, головы источника, отставание, причина остановки.
+- `GET /v1/blocks/{number}` — блок с логами, уровнем верификации и финальностью.
+- `GET /v1/logs?address&topic0&from_block&to_block&finality=latest|safe|finalized&cursor&limit` —
+  keyset-пагинация по `(block_number, log_index)`, непрозрачный курсор.
+- `GET /v1/reorgs?limit` — журнал реорганизаций индексатора.
+- `GET /healthz`.
+
+Запланировано: `blocks/{n}/verification` (повторная проверка по запросу), `POST /v1/query/nl`, `POST /v1/query/sql`.
+
+Каждый ответ содержит `as_of: {tip, safe, finalized}`: клиент знает, какие данные ещё могут измениться.
 
 ## 8. Наблюдаемость
 

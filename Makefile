@@ -1,5 +1,5 @@
 # для локального запуска
-.PHONY: up down migrate build test test-integration test-race lint fmt run-sim run-indexer run-reorgwatch analyze-reorg tidy
+.PHONY: up down migrate build test test-integration test-race lint fmt run-sim run-indexer run-reorgwatch analyze-reorg run-api e2e tidy
 
 COMPOSE ?= docker compose -f deploy/docker-compose.yml
 SCHEMA  ?= sim
@@ -54,3 +54,10 @@ run-reorgwatch:
 
 analyze-reorg:
 	$(LOCAL_ENV) PG_SCHEMA=reorgwatch go run ./cmd/reorgwatch analyze
+
+run-api:
+	$(LOCAL_ENV) PG_SCHEMA=$(SCHEMA) go run ./cmd/api
+
+# сквозной прогон на эмуляторе (нужен make up)
+e2e:
+	PG_PORT=5442 PG_LOGIN=veridex PG_PASSWORD=veridex ./scripts/e2e.sh

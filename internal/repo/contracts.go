@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 
+	"github.com/ethereum/go-ethereum/common"
+
 	"github.com/gremislaw/veridex/internal/entity"
 )
 
@@ -66,4 +68,27 @@ type ChainStore interface {
 	Halt(ctx context.Context, reason string) error
 	// Reorgs - последние записи журнала реорганизаций, новые первыми
 	Reorgs(ctx context.Context, limit int) ([]entity.Reorg, error)
+}
+
+// LogCursor - позиция последнего отданного лога для keyset-пагинации
+type LogCursor struct {
+	BlockNumber uint64
+	LogIndex    uint
+}
+
+// LogQuery - параметры выборки логов для API
+type LogQuery struct {
+	FromBlock, ToBlock uint64
+	Address            *common.Address
+	Topic0             *common.Hash
+	// MinFinality - не ниже какой финальности отдавать блоки
+	MinFinality entity.Finality
+	After       *LogCursor
+	// Limit - размер страницы; хранилище возвращает до Limit+1 записей
+	Limit int
+}
+
+// LogReader - чтение логов
+type LogReader interface {
+	Logs(ctx context.Context, q LogQuery) ([]entity.Log, error)
 }
