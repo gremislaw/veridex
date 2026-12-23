@@ -1,0 +1,153 @@
+{
+  "seed": 42,
+  "experiment_1_hawkes": {
+    "synthetic_poisson_true_eta_0": {
+      "events": 247,
+      "horizon": 1000.0,
+      "poisson_lambda": 0.247,
+      "poisson_ll": -592.397,
+      "poisson_ks_d": 0.0453,
+      "poisson_ks_p": 0.6813,
+      "hawkes_mu": 0.2436604769986398,
+      "hawkes_alpha": 1.2390420219041944,
+      "hawkes_beta": 91.64203888014345,
+      "hawkes_eta": 0.0135,
+      "hawkes_ll": -590.154,
+      "lrt_stat": 4.485,
+      "hawkes_ks_d": 0.0371,
+      "hawkes_ks_p": 0.8803
+    },
+    "synthetic_hawkes_true_eta_0.6": {
+      "events": 203,
+      "horizon": 1000.0,
+      "poisson_lambda": 0.203,
+      "poisson_ll": -526.694,
+      "poisson_ks_d": 0.3435,
+      "poisson_ks_p": 0.0,
+      "hawkes_mu": 0.10335403354790705,
+      "hawkes_alpha": 0.7844143164726879,
+      "hawkes_beta": 1.5900321892274973,
+      "hawkes_eta": 0.4933,
+      "hawkes_ll": -426.304,
+      "lrt_stat": 200.779,
+      "hawkes_ks_d": 0.0336,
+      "hawkes_ks_p": 0.9734
+    }
+  },
+  "experiment_2_dawid_skene_identifiability": {
+    "true_n2": {
+      "pi": 0.02,
+      "alphas": [
+        0.01,
+        0.03
+      ],
+      "betas": [
+        0.1,
+        0.2
+      ]
+    },
+    "n2_init_a": {
+      "pi": 0.01532,
+      "alphas": [
+        0.0135,
+        0.0313
+      ],
+      "betas": [
+        0.04988,
+        0.02187
+      ],
+      "loglik": -5685.536
+    },
+    "n2_init_b": {
+      "pi": 0.05043,
+      "alphas": [
+        0.00553,
+        0.01398
+      ],
+      "betas": [
+        0.55185,
+        0.35501
+      ],
+      "loglik": -5685.536
+    },
+    "true_n3": {
+      "pi": 0.02,
+      "alphas": [
+        0.01,
+        0.03,
+        0.02
+      ],
+      "betas": [
+        0.1,
+        0.2,
+        0.15
+      ]
+    },
+    "n3_init_a": {
+      "pi": 0.01965,
+      "alphas": [
+        0.00846,
+        0.03065,
+        0.02107
+      ],
+      "betas": [
+        0.09412,
+        0.21384,
+        0.12511
+      ],
+      "loglik": -7897.149
+    },
+    "n3_init_b": {
+      "pi": 0.01965,
+      "alphas": [
+        0.00846,
+        0.03065,
+        0.02107
+      ],
+      "betas": [
+        0.09412,
+        0.21384,
+        0.12511
+      ],
+      "loglik": -7897.149
+    }
+  },
+  "experiment_3_confirmation_strategies": {
+    "alpha_target": 0.01,
+    "shift_at_block": 6000,
+    "static_k_3": {
+      "empirical_risk": 0.01358,
+      "risk_post_shift": 0.02267,
+      "avg_latency_blocks": 3.0
+    },
+    "parametric_k_star_fixed_regime": {
+      "k": 4,
+      "empirical_risk": 0.00842,
+      "risk_post_shift": 0.015,
+      "avg_latency_blocks": 4.0
+    },
+    "online_crc_window_1000": {
+      "empirical_risk": 0.007,
+      "risk_post_shift": 0.01017,
+      "avg_latency_blocks": 4.434
+    }
+  },
+  "reorgwatch_real_data": {
+    "events": 46,
+    "horizon": 581545.0,
+    "poisson_lambda": 7.909963972646029e-05,
+    "poisson_ll": -480.461,
+    "poisson_ks_d": 0.1078,
+    "poisson_ks_p": 0.6347,
+    "hawkes_mu": 7.909969980369426e-05,
+    "hawkes_alpha": 6.290662689608041e-17,
+    "hawkes_beta": 2.084958808535124e-09,
+    "hawkes_eta": 0.0,
+    "hawkes_ll": -480.461,
+    "lrt_stat": -0.0,
+    "hawkes_ks_d": 0.1078,
+    "hawkes_ks_p": 0.6347,
+    "chain": "eth",
+    "min_providers": 2
+  }
+}
