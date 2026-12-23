@@ -50,6 +50,10 @@ func runWatch(ctx context.Context, cfg *config.Config) error {
 	if len(specs) == 0 {
 		return fmt.Errorf("REORGWATCH_PROVIDERS is empty")
 	}
+	chainPolls, err := reorgwatch.ParseChainPolls(cfg.Reorgwatch.ChainPolls)
+	if err != nil {
+		return err
+	}
 
 	log := logger.New(cfg.Log.Level)
 	pg, err := postgres.New(ctx, cfg.DSN(), cfg.PG.Schema)
@@ -59,7 +63,7 @@ func runWatch(ctx context.Context, cfg *config.Config) error {
 	defer pg.Close()
 
 	store := reorgwatch.NewPGStore(pg.Pool)
-	wcfg := reorgwatch.WatcherConfig{
+	baseCfg := reorgwatch.WatcherConfig{
 		PollInterval:  cfg.Reorgwatch.PollInterval,
 		Timeout:       cfg.Reorgwatch.Timeout,
 		MaxGap:        cfg.Reorgwatch.MaxGap,
@@ -71,6 +75,10 @@ func runWatch(ctx context.Context, cfg *config.Config) error {
 
 	watchers := make([]*reorgwatch.Watcher, 0, len(specs))
 	for _, sp := range specs {
+		wcfg := baseCfg
+		if d, ok := chainPolls[sp.Chain]; ok {
+			wcfg.PollInterval = d
+		}
 		prov := reorgwatch.NewHTTPProvider(sp.URL, cfg.Reorgwatch.Timeout, cfg.Reorgwatch.MaxRetries, cfg.Reorgwatch.RetryBase)
 		watchers = append(watchers, reorgwatch.NewWatcher(sp, prov, store, log, wcfg))
 	}

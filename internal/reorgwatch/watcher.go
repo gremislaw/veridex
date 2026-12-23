@@ -49,6 +49,23 @@ func ParseProviderSpecs(items []string) ([]ProviderSpec, error) {
 	return out, nil
 }
 
+// ParseChainPolls разбирает список "сеть:длительность" (например, polygon:1500ms,bsc:1s)
+func ParseChainPolls(items []string) (map[string]time.Duration, error) {
+	out := make(map[string]time.Duration, len(items))
+	for _, it := range items {
+		chain, raw, ok := strings.Cut(it, ":")
+		if !ok || chain == "" || raw == "" {
+			return nil, fmt.Errorf("REORGWATCH_CHAIN_POLLS: %q (ожидается сеть:длительность)", it)
+		}
+		d, err := time.ParseDuration(raw)
+		if err != nil || d <= 0 {
+			return nil, fmt.Errorf("REORGWATCH_CHAIN_POLLS: неверная длительность %q для %s", raw, chain)
+		}
+		out[chain] = d
+	}
+	return out, nil
+}
+
 // WatcherConfig - параметры наблюдателя одного провайдера
 type WatcherConfig struct {
 	PollInterval  time.Duration

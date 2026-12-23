@@ -3,6 +3,7 @@ package reorgwatch
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 	"pgregory.net/rapid"
@@ -117,4 +118,19 @@ func TestApply_Property(t *testing.T) {
 			require.Len(t, res.Reorg.Orphaned, int(wantDepth))
 		}
 	})
+}
+
+func TestParseChainPolls(t *testing.T) {
+	got, err := ParseChainPolls([]string{"eth:5s", "polygon:1500ms", "bsc:1s"})
+	require.NoError(t, err)
+	require.Equal(t, 5*time.Second, got["eth"])
+	require.Equal(t, 1500*time.Millisecond, got["polygon"])
+	require.Equal(t, time.Second, got["bsc"])
+
+	_, err = ParseChainPolls([]string{"polygon"})
+	require.Error(t, err)
+	_, err = ParseChainPolls([]string{"polygon:0s"})
+	require.Error(t, err)
+	_, err = ParseChainPolls([]string{"polygon:abc"})
+	require.Error(t, err)
 }

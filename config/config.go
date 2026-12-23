@@ -99,6 +99,8 @@ type Config struct {
 		// Providers - элементы "сеть:имя=url"; имя попадает в БД, url - нет
 		Providers    []string
 		PollInterval time.Duration
+		// ChainPolls - переопределение PollInterval по сетям: "polygon:1500ms,bsc:1s"
+		ChainPolls   []string
 		Timeout      time.Duration
 		MaxRetries   int
 		RetryBase    time.Duration
@@ -172,6 +174,7 @@ func New() *Config {
 
 	cfg.Reorgwatch.Providers = getenvList("REORGWATCH_PROVIDERS", nil)
 	cfg.Reorgwatch.PollInterval = getenvDuration("REORGWATCH_POLL_INTERVAL", 2*time.Second)
+	cfg.Reorgwatch.ChainPolls = getenvList("REORGWATCH_CHAIN_POLLS", nil)
 	cfg.Reorgwatch.Timeout = getenvDuration("REORGWATCH_TIMEOUT", 10*time.Second)
 	cfg.Reorgwatch.MaxRetries = getenvInt("REORGWATCH_MAX_RETRIES", 3)
 	cfg.Reorgwatch.RetryBase = getenvDuration("REORGWATCH_RETRY_BASE", 300*time.Millisecond)
